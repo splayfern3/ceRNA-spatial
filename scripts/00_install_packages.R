@@ -1,7 +1,7 @@
 #This script will install the neccessary packages for the following scripts
 
 cran_pkgs <- c(
-  "Seurat",                # single-cell / spatial RNA-seq
+  "Seurat",         # single-cell / spatial RNA-seq
   "tidyverse",      # dplyr, ggplot2, etc.
   "data.table",     # fast I/O for large matrices
   "Rcpp",           # dependency for spatial packages
@@ -12,7 +12,9 @@ cran_pkgs <- c(
   "glmnet",         # regularized regression (for RCTD if needed)
   "igraph",         # network visualization
   "viridis",        # colorblind-friendly palettes
-  "countreg"        # regression models for gene count data, needed for RCTD
+  "countreg",       # regression models for gene count data, needed for RCTD
+  "hdf5r",          # allows Seurat to read HDF5 files
+  "escheR",         # spatial visualization
 )
 
 #Bioconductor packages
@@ -25,9 +27,11 @@ bioc_pkgs <- c(
   "limma",                 # linear models (contingency)
   "clusterProfiler",       # enrichment (Phase 2)
   "org.Hs.eg.db",          # human gene annotations
-  "SPONGE"                 # identify ceRNA interactions
+  "SPONGE",                # identify ceRNA interactions
+  "SpotSweeper"            # Spatial QC
 )
-
+#set mirror to download CRAN packages from
+options(repos = c(CRAN = "https://cloud.r-project.org"))
 cat("Installing CRAN packages...\n")
 install.packages(cran_pkgs, quietly = TRUE)
 
