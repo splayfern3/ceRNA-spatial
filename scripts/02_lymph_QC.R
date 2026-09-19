@@ -9,6 +9,7 @@ library(here)
 library(viridis)
 library(spdep)
 library(escheR)
+library(HDF5Array)
 
 set.seed(42)
 
@@ -145,9 +146,33 @@ cluster_plot <- SpatialDimPlot(
   lymph_node_norm,
   label = TRUE, label.size = 3,
   pt.size.factor = 2.2,      # bigger spots
-  image.alpha = 0.25         # fade H&E way down
+  image.alpha = 0.75         # fade H&E way down
 ) + scale_fill_viridis_d(option = "D")
 
 ggsave("clusters_spatial.png", plot = cluster_plot, device = png,
        width = 6, height = 6, units = "in", path = "figures/qc",
        dpi = 300, bg = rgb(1,1,1))
+# ----------------------------------------------------------------------------
+# 5. Outlier removal
+# ----------------------------------------------------------------------------
+cat("5. Removing outliers...\n")
+n_total <- ncol(spe)
+n_outliers <- sum(spe$local_outliers, na.rm = TRUE)
+n_artifacts <- sum(spe$artifact == "TRUE", na.rm = TRUE)  
+n_removed   <- sum(spe$local_outliers | (spe$artifact == "TRUE"), na.rm = TRUE)
+
+cat(sprintf(
+  "Total spots: %d\nLocal outliers: %d (%.1f%%)\nRegional artifacts: %d (%.1f%%)\nTotal removed: %d (%.1f%%)\nRemaining: %d\n",
+  n_total, n_outliers, 100 * n_outliers / n_total,
+  n_artifacts, 100 * n_artifacts / n_total,
+  n_removed, 100 * n_removed / n_total,
+  n_total - n_removed
+))
+
+spe_filtered <- spe[, !(spe$local_outliers | spe$artifact)]
+counts(spe_filtered) <- as(realize(counts(spe_filtered)), "CsparseMatrix")
+
+saveRDS(spe_filtered, here("data", "processed", "lymph_node_spe_filtered.rds"))
+
+
+

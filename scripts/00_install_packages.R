@@ -15,6 +15,7 @@ cran_pkgs <- c(
   "countreg",       # regression models for gene count data, needed for RCTD
   "hdf5r",          # allows Seurat to read HDF5 files
   "escheR",         # spatial visualization
+  "HDF5Array"       # allows HDF5 objects to be used in-memory
 )
 
 #Bioconductor packages
