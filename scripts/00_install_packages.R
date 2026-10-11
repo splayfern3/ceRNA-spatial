@@ -13,9 +13,7 @@ cran_pkgs <- c(
   "igraph",         # network visualization
   "viridis",        # colorblind-friendly palettes
   "countreg",       # regression models for gene count data, needed for RCTD
-  "hdf5r",          # allows Seurat to read HDF5 files
-  "escheR",         # spatial visualization
-  "HDF5Array"       # allows HDF5 objects to be used in-memory
+  "hdf5r"           # allows Seurat to read HDF5 files
 )
 
 #Bioconductor packages
@@ -29,7 +27,9 @@ bioc_pkgs <- c(
   "clusterProfiler",       # enrichment (Phase 2)
   "org.Hs.eg.db",          # human gene annotations
   "SPONGE",                # identify ceRNA interactions
-  "SpotSweeper"            # Spatial QC
+  "SpotSweeper",           # Spatial QC
+  "escheR",                # spatial visualization
+  "HDF5Array"              # allows HDF5 objects to be used in-memory
 )
 #set mirror to download CRAN packages from
 options(repos = c(CRAN = "https://cloud.r-project.org"))

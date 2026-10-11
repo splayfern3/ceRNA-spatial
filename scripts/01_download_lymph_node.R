@@ -4,7 +4,7 @@
 library(Seurat)
 library(here)
 library(hdf5r)
-data_dir <- here("data/raw/lymph_node")
+data_dir <- here("data/raw/lymph_node/outs")
 dir.create(data_dir, showWarnings = FALSE, recursive = TRUE)
 dir.create(file.path(data_dir, "spatial"), showWarnings = FALSE)
 
