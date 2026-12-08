@@ -1,1 +1,1 @@
-This repo contains the code for Sanjay Senthilnathan of Adlai E. Stevenson High School's Junior year IJAS project about creating ncRNA networks on spatial transcriptome data. This project is currently ongoing. Sonnet and Opus 5.5 were used to help Sanjay write and troubleshoot this code.
+This repo contains the code for Sanjay Senthilnathan of Adlai E. Stevenson High School's Junior year IJAS project about creating ceRNA networks on spatial transcriptome data. This project is currently ongoing. Sonnet and Opus 5.5 were used to help Sanjay write and troubleshoot this code.
